@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seminar Quizz – SQL quiz for beginners</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" onclick="showDashboard()">SQL Practise Quizz</button>
+    <div class="hud hidden" id="hud">
+      <span>Score <b id="score">0</b></span>
+      <span>Streak <b id="streak">0</b></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="view">
+      <div class="hero">
+        <div>
+          <h1>Learn SQL one question at a time.</h1>
+          <p class="lead">A quiz made for complete beginners. Read a query, pick the answer, and see exactly what the database would return.</p>
+          <button class="btn primary big" onclick="startQuiz()">Start all <span id="totalQuestions">0</span> questions</button>
+        </div>
+        <div class="editor demo" aria-hidden="true">
+          <div class="editor-bar"><i></i><i></i><i></i></div>
+          <pre id="typed"></pre>
+          <div id="demoOut" class="demo-out"></div>
+        </div>
+      </div>
+
+      <div id="loadError" class="notice hidden"></div>
+
+      <h2 class="h2">Pick a topic</h2>
+      <div class="topics" id="topics"></div>
+
+      <h2 class="h2">The table every question uses</h2>
+      <p class="muted">All queries run on this <code>Students</code> table. Keep it in mind as you answer.</p>
+      <div class="table-wrap" id="sampleTable"></div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="view hidden">
+      <div class="quiz-head">
+        <span class="chip" id="sectionName"></span>
+        <span class="muted" id="progress"></span>
+      </div>
+      <div class="bar"><div id="barFill"></div></div>
+
+      <div class="quiz-grid">
+        <div class="card">
+          <h2 id="question" class="question"></h2>
+          <div class="editor"><pre id="query"></pre></div>
+          <div id="options" class="options" role="group" aria-label="Answer choices"></div>
+          <div id="feedback" class="feedback hidden" role="status"></div>
+         <div class="actions">
+    <button class="btn hidden" id="prevBtn"
+            onclick="previousQuestion()">
+        ← Previous question
+    </button>
+
+    <button class="btn primary" id="submitBtn"
+            onclick="checkAnswer()" disabled>
+        Check answer
+    </button>
+
+    <button class="btn primary hidden" id="nextBtn"
+            onclick="nextQuestion()">
+        Next question →
+    </button>
+</div>
+        <p class="hint muted">Tip: press 1–4 to choose and Enter to continue.</p>
+        </div>
+
+        <aside class="side">
+          <div class="card">
+            <h3>Students table</h3>
+            <div class="table-wrap" id="sideTable"></div>
+          </div>
+          <div class="card hidden" id="outputArea">
+            <h3>What the query returns</h3>
+            <div class="table-wrap" id="output"></div>
+            <h3 class="why">Why</h3>
+            <p id="explanation"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="result" class="view hidden">
+      <div class="card result">
+        <p class="muted">You finished</p>
+        <div class="big-score"><span id="finalScore">0</span><small>/ <span id="finalTotal">0</span></small></div>
+        <h2 id="finalMessage"></h2>
+        <div id="review"></div>
+        <div class="actions">
+          <button class="btn primary" onclick="retry()">Try again</button>
+          <button class="btn" onclick="showDashboard()">Back to topics</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
